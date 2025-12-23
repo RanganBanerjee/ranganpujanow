@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PujaNow — The one-stop solution for all your Puja needs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" href="pujanow-logo.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --saffron:#d97f00;
+  --maroon:#6b2430;
+  --cream:#fbf5ec;
+  --muted:#666;
+  --gold:#c8a882;
+  --dark:#1a1a1a;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Poppins,system-ui;
+  color:#222;
+  line-height:1.7;
+  background:#fafafa;
+}
+
+.wrap{max-width:1200px;margin:auto;padding:32px}
+
+/* HEADER */
+header{
+  position:sticky;top:0;z-index:50;
+  background:#fff;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{
+  display:flex;align-items:center;gap:14px;
+}
+.brand img{height:65px}
+.brand span{
+  font-family:"Playfair Display",serif;
+  font-size:24px;font-weight:700;color:var(--maroon);
+}
+nav a{
+  margin-left:24px;color:var(--muted);
+  font-weight:500;text-decoration:none;
+  transition:.3s;position:relative;
+}
+nav a:hover{color:var(--maroon)}
+nav a::after{
+  content:'';position:absolute;bottom:-4px;left:0;
+  width:0;height:2px;background:var(--saffron);
+  transition:.3s;
+}
+nav a:hover::after{width:100%}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:100px 20px 80px;
+  animation:fadeUp 1s ease;
+  background:linear-gradient(135deg,#fff 0%,var(--cream) 100%);
+}
+.hero .logo-large{
+  height:100px;
+  margin-bottom:20px;
+}
+.hero h1{
+  font-family:"Playfair Display",serif;
+  font-size:72px;
+  color:var(--maroon);
+  margin:0;
+  letter-spacing:-1px;
+}
+.hero h2{
+  color:var(--saffron);
+  margin:16px 0 20px;
+  font-weight:600;
+  font-size:22px;
+}
+.hero p{
+  max-width:680px;
+  margin:auto;
+  color:var(--muted);
+  font-size:17px;
+}
+.buttons{margin-top:32px}
+.btn{
+  padding:16px 32px;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+  margin:8px;
+  transition:.3s;
+  font-size:15px;
+  text-decoration:none;
+  display:inline-block;
+}
+.primary{
+  background:var(--maroon);color:#fff;border:none;
+  box-shadow:0 4px 14px rgba(107,36,48,.3);
+}
+.primary:hover{
+  background:#541d26;
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(107,36,48,.4);
+}
+.outline{
+  border:2px solid var(--maroon);background:none;color:var(--maroon);
+}
+.outline:hover{
+  background:var(--maroon);color:#fff;
+}
+
+/* SECTIONS */
+section{padding:80px 0}
+.cream{background:var(--cream)}
+h3{
+  font-family:"Playfair Display",serif;
+  color:var(--maroon);
+  font-size:38px;
+  text-align:center;
+  margin-bottom:16px;
+  letter-spacing:-0.5px;
+}
+.subtitle{
+  text-align:center;
+  color:var(--muted);
+  max-width:700px;
+  margin:0 auto 50px;
+  font-size:16px;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  margin-top:50px;
+}
+@media(max-width:1100px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+}
+.card{
+  background:#fff;
+  border-radius:16px;
+  padding:28px;
+  border:1px solid #e8e8e8;
+  transition:.3s;
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+  display:flex;
+  flex-direction:column;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 8px 24px rgba(0,0,0,.12);
+  border-color:var(--saffron);
+}
+.card h4{
+  margin-top:0;
+}
+.card p{
+  flex-grow:1;
+}
+
+.service-btn{
+  width:100%;
+  padding:18px;
+  background:linear-gradient(135deg,var(--maroon),#541d26);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:.3s;
+  font-size:15px;
+  margin-top:16px;
+}
+.service-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(107,36,48,.3);
+}
+
+/* PANDITS */
+.avatar{
+  width:80px;height:80px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--saffron),var(--gold));
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  margin:0 auto 16px;
+  font-size:28px;
+  box-shadow:0 4px 12px rgba(217,127,0,.3);
+}
+.card .btn.outline{
+  margin-top:auto;
+}
+
+/* REVIEWS */
+.review-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  margin-top:50px;
+}
+@media(max-width:1100px){
+  .review-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .review-grid{grid-template-columns:1fr}
+}
+.review{
+  font-style:italic;
+  color:#555;
+  font-size:15px;
+  line-height:1.6;
+}
+.author{
+  margin-top:16px;
+  font-weight:600;
+  color:var(--maroon);
+  font-size:14px;
+}
+
+/* ABOUT */
+.about-content{
+  max-width:900px;
+  margin:0 auto;
+  text-align:center;
+  font-size:16px;
+  line-height:1.8;
+  color:#444;
+}
+.about-content p{
+  margin-bottom:20px;
+}
+
+/* FOOTER */
+footer{
+  background:var(--dark);
+  color:#fff;
+  padding:60px 0 30px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:50px;
+  margin-bottom:40px;
+}
+@media(max-width:768px){
+  .footer-grid{grid-template-columns:1fr;gap:30px}
+}
+.footer-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+.footer-brand img{height:50px}
+.footer-desc{
+  color:#bbb;
+  line-height:1.7;
+  font-size:14px;
+}
+.footer-section h4{
+  font-weight:600;
+  margin-bottom:16px;
+  color:var(--saffron);
+}
+.footer-link{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#bbb;
+  text-decoration:none;
+  margin-bottom:10px;
+  transition:.3s;
+  font-size:14px;
+}
+.footer-link:hover{
+  color:#fff;
+  padding-left:4px;
+}
+.footer-link span{
+  text-decoration:underline;
+}
+.footer-bottom{
+  border-top:1px solid #333;
+  padding-top:30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+  font-size:14px;
+  color:#999;
+}
+.social-links{
+  display:flex;
+  gap:16px;
+  align-items:center;
+}
+.social-links a{
+  color:#bbb;
+  text-decoration:none;
+  transition:.3s;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.social-links a:hover{
+  color:var(--saffron);
+  transform:translateY(-2px);
+}
+.icon{
+  width:20px;
+  height:20px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:3px;
+  font-weight:bold;
+  font-size:14px;
+  flex-shrink:0;
+}
+.email-icon{
+  background:#EA4335;
+  color:#fff;
+}
+.linkedin-icon{
+  background:#0077b5;
+  color:#fff;
+  font-size:12px;
+  font-family:Arial,sans-serif;
+}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.4);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:#fff;
+  padding:32px;
+  border-radius:16px;
+  width:90%;
+  max-width:450px;
+  box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+.modal-box h3{
+  margin-top:0;
+  font-size:28px;
+}
+input,textarea{
+  width:100%;
+  padding:14px;
+  margin-bottom:14px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-family:inherit;
+  font-size:15px;
+}
+input:focus,textarea:focus{
+  outline:none;
+  border-color:var(--saffron);
+}
+textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+@media(max-width:768px){
+  .hero .logo-large{height:70px}
+  .hero h1{font-size:48px}
+  .hero h2{font-size:18px}
+  h3{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap header">
+  <div class="brand">
+    <img src="pujanow-logo.png" alt="PujaNow Logo">
+    <span>PujaNow</span>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#pandits">Pandits</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#about">About</a>
+  </nav>
+</div>
+</header>
+
+<section id="home" class="hero">
+  <img src="pujanow-logo.png" alt="PujaNow" class="logo-large">
+  <h1>PujaNow</h1>
+  <h2>The one-stop solution for all your Puja needs</h2>
+  <p>We take care of pandits, puja materials, coordination and guidance — so you can focus on devotion, not logistics.</p>
+  <div class="buttons">
+    <a href="#services" class="btn primary">Book a Puja</a>
+    <button class="btn outline open-modal">Talk to a Pandit</button>
+  </div>
+</section>
+
+<section id="services" class="cream">
+<div class="wrap">
+<h3>Our Services</h3>
+<p class="subtitle">Comprehensive puja solutions tailored to your needs</p>
+<div class="grid">
+<div class="card">
+  <h4>Book a Puja Package</h4>
+  <p>Complete end-to-end puja arrangement including pandit, puja samagri and coordination.</p>
+  <button class="btn service-btn">Book Now</button>
+</div>
+<div class="card">
+  <h4>Book a Pandit</h4>
+  <p>Select experienced pandits based on tradition, language and availability.</p>
+  <button class="btn service-btn">Find Pandit</button>
+</div>
+<div class="card">
+  <h4>Puja Shop</h4>
+  <p>Curated puja kits and individual ritual items delivered to your doorstep.</p>
+  <button class="btn service-btn">Shop Now</button>
+</div>
+<div class="card">
+  <h4>Online Guidance</h4>
+  <p>Live virtual assistance during rituals for families and NRIs.</p>
+  <button class="btn service-btn">Get Guidance</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="pandits">
+<div class="wrap">
+<h3>Meet Our Pandits</h3>
+<p class="subtitle">Experienced and verified pandits for all your spiritual needs</p>
+<div class="grid">
+<div class="card">
+  <div class="avatar">A</div>
+  <h4>Anirban Mukherjee</h4>
+  <p>Vedic & Festival Rituals • 16+ yrs</p>
+  <button class="btn outline open-modal">Consult Now</button>
+</div>
+<div class="card">
+  <div class="avatar">S</div>
+  <h4>Subrata Chatterjee</h4>
+  <p>Griha Pravesh Specialist • 14+ yrs</p>
+  <button class="btn outline open-modal">Consult Now</button>
+</div>
+<div class="card">
+  <div class="avatar">R</div>
+  <h4>Rajat Banerjee</h4>
+  <p>Marriage Ceremonies • 18+ yrs</p>
+  <button class="btn outline open-modal">Consult Now</button>
+</div>
+<div class="card">
+  <div class="avatar">D</div>
+  <h4>Debashis Bhattacharya</h4>
+  <p>Durga & Kali Puja • 20+ yrs</p>
+  <button class="btn outline open-modal">Consult Now</button>
+</div>
+<div class="card">
+  <div class="avatar">S</div>
+  <h4>Souvik Mukherjee</h4>
+  <p>Satyanarayan Puja • 12+ yrs</p>
+  <button class="btn outline open-modal">Consult Now</button>
+</div>
+<div class="card">
+  <div class="avatar">M</div>
+  <h4>Malay Chatterjee</h4>
+  <p>Temple Rituals • 15+ yrs</p>
+  <button class="btn outline open-modal">Consult Now</button>
+</div>
+<div class="card">
+  <div class="avatar">P</div>
+  <h4>Pranab Banerjee</h4>
+  <p>Shradh & Tarpan • 22+ yrs</p>
+  <button class="btn outline open-modal">Consult Now</button>
+</div>
+<div class="card">
+  <div class="avatar">K</div>
+  <h4>Kaushik Chakraborty</h4>
+  <p>Lakshmi Puja • 13+ yrs</p>
+  <button class="btn outline open-modal">Consult Now</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="reviews" class="cream">
+<div class="wrap">
+<h3>What Our Customers Say</h3>
+<p class="subtitle">Trusted by thousands of families across India</p>
+<div class="review-grid">
+<div class="card"><p class="review">"PujaNow made our family ceremony extremely smooth. Everything was organised professionally without stress."</p><p class="author">— Ramesh Paul, Kolkata</p></div>
+<div class="card"><p class="review">"As working professionals, we didn't have time to manage rituals. PujaNow handled everything perfectly."</p><p class="author">— Neha Sharma, Bangalore</p></div>
+<div class="card"><p class="review">"Very reliable pandits and high-quality puja kits. A trustworthy service for modern families."</p><p class="author">— Amit Mehta, Mumbai</p></div>
+<div class="card"><p class="review">"Being an NRI, I was worried about organizing puja for my parents. PujaNow made it seamless and authentic."</p><p class="author">— Priya Desai, USA</p></div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap">
+<h3>About PujaNow</h3>
+<p class="subtitle">Bridging tradition with modern convenience</p>
+<div class="about-content">
+<p>At PujaNow, we are dedicated to bridging the gap between tradition and modern convenience. Our platform offers a one-stop solution for all your puja requirements, making it easier than ever to organize sacred rituals without stress.</p>
+<p>Whether you're looking to book a complete puja package with a trusted pandit and all necessary products, hire a pandit based on your specific preferences, purchase authentic puja kits, or seek expert online guidance, PujaNow is here to serve you.</p>
+<p>With a deep-rooted understanding of Hindu customs, we ensure that every service we provide upholds the sanctity and essence of traditional rituals. Our mission is to honor the sacredness of each puja while offering convenience and accessibility through a user-friendly digital platform.</p>
+<p>At PujaNow, we help you stay connected to your spiritual roots, allowing you to focus on the spiritual journey, while we handle the rest.</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="footer-grid">
+<div>
+  <div class="footer-brand">
+    <img src="pujanow-logo.png" alt="PujaNow">
+  </div>
+  <p class="footer-desc">Your trusted partner in preserving traditions and simplifying sacred rituals. Connecting families to their spiritual heritage with modern convenience.</p>
+</div>
+<div class="footer-section">
+  <h4>Quick Links</h4>
+  <a href="#home" class="footer-link"><span>Home</span></a>
+  <a href="#services" class="footer-link"><span>Services</span></a>
+  <a href="#pandits" class="footer-link"><span>Our Pandits</span></a>
+  <a href="#reviews" class="footer-link"><span>Reviews</span></a>
+  <a href="#about" class="footer-link"><span>About Us</span></a>
+</div>
+<div class="footer-section">
+  <h4>Connect</h4>
+  <a href="mailto:ranganbanerjeelap18@gmail.com" class="footer-link">
+    <span class="icon email-icon">✉</span>
+    <span>ranganbanerjeelap18@gmail.com</span>
+  </a>
+  <a href="https://www.linkedin.com/in/rangan-banerjee-182004r" target="_blank" class="footer-link">
+    <span class="icon linkedin-icon">in</span>
+    <span>LinkedIn Profile</span>
+  </a>
+</div>
+</div>
+<div class="footer-bottom">
+<div>© 2025 PujaNow. All rights reserved.</div>
+<div>Created by <strong>Rangan Banerjee</strong></div>
+<div class="social-links">
+  <a href="mailto:ranganbanerjeelap18@gmail.com" title="Email">
+    <span class="icon email-icon">✉</span>
+  </a>
+  <a href="https://www.linkedin.com/in/rangan-banerjee-182004r" target="_blank" title="LinkedIn">
+    <span class="icon linkedin-icon">in</span>
+  </a>
+</div>
+</div>
+</div>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<h3>Talk to a Pandit</h3>
+<input placeholder="Name">
+<input placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button class="btn primary" style="width:100%">Submit</button>
+</div>
+</div>
+
+<script>
+const modal=document.getElementById("modal");
+document.querySelectorAll(".open-modal").forEach(b=>b.onclick=()=>modal.classList.add("show"));
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove("show")};
+</script>
+
+</body>
+</html>
